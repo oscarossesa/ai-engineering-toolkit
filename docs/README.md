@@ -14,8 +14,7 @@ Engineering Foundations milestone.
 
 Act as a senior software architect and specialist in AI-assisted software
 engineering. Build the open-source AI Engineering Toolkit in the existing GitHub
-repository. Work from the local checkout using available Git credentials after
-the hosted integration encountered a write permission error.
+repository.
 
 ### Product vision
 
