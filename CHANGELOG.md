@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0] (Unreleased)
+## [0.1.0] - 2026-12-08
 
 - Added a reusable debugging prompt for evidence-driven diagnosis, fix approval,
   and regression testing.
