@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.0] - Unreleased
 
 - Added the workspace bootstrap skill, workspace and project manifest schemas,
   four synthetic examples, and a manual setup walkthrough.
@@ -13,4 +13,5 @@
 - Established repository standards, the roadmap, and the project documentation
   and founding brief.
 
+[0.2.0]: ROADMAP.md#v020--reusable-agent-skills
 [0.1.0]: ROADMAP.md#v010--engineering-foundations
