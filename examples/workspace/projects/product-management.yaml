@@ -1,0 +1,12 @@
+apiVersion: ai-engineering-toolkit/v1alpha1
+kind: Project
+id: product-management
+title: Product Management Demo
+targets: [chatgpt-web, claude-web]
+instructions:
+  path: context/product-management.md
+integrations:
+  - ref: notion
+    required: true
+  - ref: github
+    required: false

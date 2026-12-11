@@ -1,0 +1,8 @@
+apiVersion: ai-engineering-toolkit/v1alpha1
+kind: Project
+id: english-learning
+title: English Learning Demo
+targets: [chatgpt-web, claude-web]
+instructions:
+  path: context/english-learning.md
+  visibility: shareable

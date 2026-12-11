@@ -2,6 +2,7 @@
 
 - [Debugging quick start](../README.md#debug-a-bug)
 - [Reusable debugging prompt](../prompts/debugging.md)
+- [Workspace bootstrap guide](workspace-bootstrap.md)
 - [Repository instructions](../AGENTS.md)
 - [Roadmap](../ROADMAP.md)
 

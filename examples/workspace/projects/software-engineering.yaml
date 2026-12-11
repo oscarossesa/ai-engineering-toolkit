@@ -1,0 +1,15 @@
+apiVersion: ai-engineering-toolkit/v1alpha1
+kind: Project
+id: software-engineering
+title: Software Engineering Demo
+localRoot: engineering-demo
+targets: [codex-local, claude-code, cursor-editor, antigravity-ide]
+instructions:
+  path: context/software-engineering.md
+  visibility: shareable
+skills: [workspace-bootstrap]
+integrations:
+  - ref: github
+    required: true
+  - ref: reference
+    required: false

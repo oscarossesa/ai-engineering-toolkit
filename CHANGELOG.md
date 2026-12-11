@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added the workspace bootstrap skill, workspace and project manifest schemas,
+  four synthetic examples, and a manual setup walkthrough.
+
 ## [0.1.0] - 2026-12-08
 
 - Added a reusable debugging prompt for evidence-driven diagnosis, fix approval,

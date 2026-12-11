@@ -1,0 +1,18 @@
+apiVersion: ai-engineering-toolkit/v1alpha1
+kind: Workspace
+id: demo-workspace
+projects:
+  - projects/personal-organization.yaml
+  - projects/english-learning.yaml
+  - projects/software-engineering.yaml
+  - projects/product-management.yaml
+integrations:
+  notion:
+    kind: notion
+  github:
+    kind: github
+    access: read-only
+  reference:
+    kind: mcp
+    transport: streamable-http
+    url: https://mcp.example.invalid

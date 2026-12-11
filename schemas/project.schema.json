@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Engineering Toolkit project manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "id", "title", "targets", "instructions"],
+  "properties": {
+    "apiVersion": { "const": "ai-engineering-toolkit/v1alpha1" },
+    "kind": { "const": "Project" },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "type": "string", "pattern": "\\S" },
+    "localRoot": { "$ref": "#/$defs/relativePath" },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "anyOf": [
+          { "enum": ["chatgpt-web", "claude-web"] },
+          { "$ref": "#/$defs/localTarget" }
+        ]
+      }
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath", "pattern": "\\.md$" },
+        "visibility": { "enum": ["private", "shareable"] }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "integrations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "required"],
+        "properties": {
+          "ref": { "$ref": "#/$defs/id" },
+          "required": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": { "targets": { "contains": { "$ref": "#/$defs/localTarget" } } }
+  },
+  "then": { "required": ["localRoot"] },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^/|/$|//|(?:^|/)\\.{1,2}(?:/|$)|[\\\\:\\u0000-\\u001f]" }
+    },
+    "localTarget": {
+      "enum": ["codex-local", "claude-code", "cursor-editor", "antigravity-ide"]
+    }
+  }
+}
