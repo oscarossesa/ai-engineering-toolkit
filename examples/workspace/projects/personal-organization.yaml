@@ -1,0 +1,11 @@
+apiVersion: ai-engineering-toolkit/v1alpha1
+kind: Project
+id: personal-organization
+title: Personal Organization Demo
+targets: [chatgpt-web, claude-web]
+instructions:
+  path: context/personal-organization.md
+  visibility: private
+integrations:
+  - ref: notion
+    required: false

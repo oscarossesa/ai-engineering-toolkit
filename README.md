@@ -21,9 +21,10 @@ reports.
 
 - [Project instructions](AGENTS.md) and a [reusable AGENTS.md template](templates/AGENTS.md)
   for documenting your own project's commands and conventions.
-- [Agent Skills](skills/README.md) for the planned `SKILL.md` format.
+- [Agent Skills](skills/README.md), including the manual
+  [workspace bootstrap](docs/workspace-bootstrap.md) workflow.
 - [Project documentation and founding brief](docs/README.md).
 - [Version](VERSION), [changelog](CHANGELOG.md), [roadmap](ROADMAP.md), and [license](LICENSE).
 
-The v0.1.0 workflow uses plain Markdown and manual invocation. The roadmap tracks
-validation of tool-specific discovery and instruction loading.
+The debugging prompt uses plain Markdown and manual invocation. The roadmap
+tracks validation of tool-specific discovery and instruction loading.

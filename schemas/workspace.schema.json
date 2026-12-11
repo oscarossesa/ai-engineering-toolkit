@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Engineering Toolkit workspace manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "id", "projects"],
+  "properties": {
+    "apiVersion": { "const": "ai-engineering-toolkit/v1alpha1" },
+    "kind": { "const": "Workspace" },
+    "id": { "$ref": "#/$defs/id" },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/relativePath",
+        "pattern": "\\.ya?ml$"
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/integration" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^/|/$|//|(?:^|/)\\.{1,2}(?:/|$)|[\\\\:\\u0000-\\u001f]" }
+    },
+    "access": { "enum": ["provider-default", "read-only"] },
+    "integration": {
+      "oneOf": [
+        { "$ref": "#/$defs/namedIntegration" },
+        { "$ref": "#/$defs/httpIntegration" },
+        { "$ref": "#/$defs/stdioIntegration" }
+      ]
+    },
+    "namedIntegration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["notion", "github"] },
+        "access": { "$ref": "#/$defs/access" }
+      }
+    },
+    "httpIntegration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "transport", "url"],
+      "properties": {
+        "kind": { "const": "mcp" },
+        "transport": { "const": "streamable-http" },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/@?#\\s]+(?:/[^?#\\s]*)?(?![\\s\\S])"
+        },
+        "auth": { "$ref": "#/$defs/httpAuth" },
+        "access": { "$ref": "#/$defs/access" }
+      }
+    },
+    "stdioIntegration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "transport", "command"],
+      "properties": {
+        "kind": { "const": "mcp" },
+        "transport": { "const": "stdio" },
+        "command": { "type": "string", "pattern": "\\S" },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "access": { "$ref": "#/$defs/access" }
+      }
+    },
+    "httpAuth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["none", "oauth", "secret-ref"] },
+        "secretRef": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]*(?![\\s\\S])" }
+      },
+      "if": { "properties": { "type": { "const": "secret-ref" } } },
+      "then": { "required": ["secretRef"] },
+      "else": { "not": { "required": ["secretRef"] } }
+    }
+  }
+}
