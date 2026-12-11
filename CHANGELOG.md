@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-11
 
 - Added the workspace bootstrap skill, workspace and project manifest schemas,
   four synthetic examples, and a manual setup walkthrough.
